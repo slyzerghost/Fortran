@@ -1,6 +1,0 @@
-Given circuit: a b c d e a
- Hamilton circuit. Total weight =           27
-Given circuit: a b c b e a
- Not a Hamilton circuit
-Minimum Hamilton circuit: a b e c d a
- Minimum total weight =           20
