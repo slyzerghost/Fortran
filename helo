@@ -1,0 +1,55 @@
+#include <iostream>
+using namespace std;
+
+const int N = 20;
+
+void initialize(int &zeros, int &odds, int &evens)
+{
+    zeros = 0;
+    odds = 0;
+    evens = 0;
+}
+
+void getNumber(int &num)
+{
+    cin >> num;
+}
+
+void classifyNumber(int num, int &zeros, int &odds, int &evens)
+{
+    if (num % 2 == 0)
+    {
+        evens++;
+
+        if (num == 0)
+            zeros++;
+    }
+    else
+        odds++;
+}
+
+void printResults(int zeros, int odds, int evens)
+{
+    cout << "Even numbers = " << evens << endl;
+    cout << "Odd numbers = " << odds << endl;
+    cout << "Zeros = " << zeros << endl;
+}
+
+int main()
+{
+    int i, num, zeros, odds, evens;
+
+    initialize(zeros, odds, evens);
+
+    cout << "Enter " << N << " integers:" << endl;
+
+    for (i = 1; i <= N; i++)
+    {
+        getNumber(num);
+        classifyNumber(num, zeros, odds, evens);
+    }
+
+    printResults(zeros, odds, evens);
+
+    return 0;
+}
