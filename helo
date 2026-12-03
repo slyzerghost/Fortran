@@ -1,55 +1,44 @@
 #include <iostream>
 using namespace std;
 
-const int N = 20;
-
-void initialize(int &zeros, int &odds, int &evens)
-{
-    zeros = 0;
-    odds = 0;
-    evens = 0;
-}
-
-void getNumber(int &num)
-{
-    cin >> num;
-}
-
-void classifyNumber(int num, int &zeros, int &odds, int &evens)
-{
-    if (num % 2 == 0)
-    {
-        evens++;
-
-        if (num == 0)
-            zeros++;
-    }
-    else
-        odds++;
-}
-
-void printResults(int zeros, int odds, int evens)
-{
-    cout << "Even numbers = " << evens << endl;
-    cout << "Odd numbers = " << odds << endl;
-    cout << "Zeros = " << zeros << endl;
-}
+void getScore(int& score);
+void printGrade(int score);
 
 int main()
 {
-    int i, num, zeros, odds, evens;
+    int courseScore;
 
-    initialize(zeros, odds, evens);
+    cout << "Line 1: Based on the course score, \n"
+         << "        this program computes the "
+         << "course grade." << endl;                    // Line 1
 
-    cout << "Enter " << N << " integers:" << endl;
+    getScore(courseScore);                              // Line 2
 
-    for (i = 1; i <= N; i++)
-    {
-        getNumber(num);
-        classifyNumber(num, zeros, odds, evens);
-    }
-
-    printResults(zeros, odds, evens);
+    printGrade(courseScore);                            // Line 3
 
     return 0;
+}
+
+void getScore(int& score)
+{
+    cout << "Line 4: Enter course score: ";             // Line 4
+    cin >> score;                                       // Line 5
+    cout << endl << "Line 6: Course score is "
+         << score << endl;                              // Line 6
+}
+
+void printGrade(int cScore)
+{
+    cout << "Line 7: Your grade for the course is ";    // Line 7
+
+    if (cScore >= 90)                                   // Line 8
+        cout << "A." << endl;
+    else if (cScore >= 80)
+        cout << "B." << endl;
+    else if (cScore >= 70)
+        cout << "C." << endl;
+    else if (cScore >= 60)
+        cout << "D." << endl;
+    else
+        cout << "F." << endl;
 }
